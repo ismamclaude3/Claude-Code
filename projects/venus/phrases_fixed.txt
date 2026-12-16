@@ -1,0 +1,31 @@
+0 90 On Venus, one day lasts longer than a whole year… and the sun rises in the west.
+102 144 Venus is our next-door neighbour,
+162 244 almost the same size as Earth.
+256 312 But it spins slower than any other planet.
+325 347 To spin once,
+353 413 it takes two hundred and forty-three Earth days.
+423 445 To circle the sun,
+452 501 it needs just two hundred and twenty-five.
+512 599 So one day on Venus is longer than its year.
+609 651 And it spins the wrong way.
+665 717 Almost every other planet turns one way.
+727 762 Venus turns backwards.
+772 797 Stand on Venus,
+802 897 and the sun would rise in the west and set in the east… slowly.
+910 1013 From one sunrise to the next takes about a hundred and seventeen Earth days.
+1025 1068 Not that you'd see it.
+1079 1148 Thick clouds of sulfuric acid hide the sky.
+1159 1235 The ground is about four hundred and sixty-five degrees Celsius,
+1242 1272 hot enough to melt lead,
+1280 1360 and the air presses down ninety times harder than on Earth.
+1371 1395 Strangest of all:
+1407 1447 the planet barely turns,
+1454 1525 but its clouds race around it in just four days.
+1540 1591 So why does Venus spin backwards?
+1603 1676 Some scientists think a giant crash flipped it over.
+1686 1741 Others think its heavy air worked like a brake,
+1747 1776 slowing it to a stop…
+1786 1817 then pushing it the other way.
+1842 1870 Nobody knows for sure.
+1884 1933 But on Venus, you'd have your birthday…
+1940 2005 before the planet even finishes turning around once.

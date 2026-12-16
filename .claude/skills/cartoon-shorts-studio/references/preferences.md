@@ -77,3 +77,9 @@ Apply to every new video from Venus onward, ON TOP of everything above:
    with the old text styles** (boxes, 3D, floating, stamps) and 2D/3D infographics.
 - Not chosen: one-word captions → **no word-by-word captions**.
 - Avoid from the references: captions over faces, depth of field so heavy it hides detail, no infographics.
+
+## Issues the user had with the Nauru video (avoid in every video)
+- **Looked flat / bland**: richer colour contrast, stronger lighting (low sun, long shadows, rim light), detailed
+  textures and glossy reflections in every shot — no plain island/desk shots.
+- **Characters**: more characters in more shots, bigger in frame, always acting (walking/running, gestures,
+  expression changes), feet exactly on the ground. Nauru had long stretches with no or tiny characters.
