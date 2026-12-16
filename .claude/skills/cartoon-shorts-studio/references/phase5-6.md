@@ -37,6 +37,9 @@ animated explainer, youtube shorts, shorts
      "bot":[["NAURU",1660,96,[255,255,255]],["PACIFIC OCEAN",1770,70,[255,214,0]]],
      "stamp":"THEN IT RAN OUT","stampY":560,"stampCol":[220,40,40],"sat":1.25}`
    (each text = [text, y_px, font_px, rgb(, maxw for bot)]; stamp is a rotated rounded box; sat default 1.15)
+   Character on the LEFT (user preference): add `"chX":20,"chH":800` and render the pose pointing right
+   (`"R":"point","facing":0.4`). Other options: `chX`/`chH` (character x / height px), `stampX`, `stampY`,
+   `zoom`, `off` [x,y], `flip` (avoid: mirrors flags/text), `botLeft` (bottom text at left; not with a left character).
 4. Look at it: text inside the frame, character not covering the subject, stamp not over text.
    1080×1920 JPEG. Delivered thumbnails: Liziba (grandma pointing, "A TRAIN DRIVES / INTO THIS BUILDING",
    green "19 FLOORS" stamp), Nauru (islander, "RICH FROM / BIRD POOP?!", red "THEN IT RAN OUT").

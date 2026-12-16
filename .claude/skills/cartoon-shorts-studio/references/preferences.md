@@ -61,6 +61,10 @@ These were stated by the user, many of them repeatedly. Treat each as a hard req
   background, one big shocked/pointing cartoon character that matches the video's characters, huge
   2-line top text (white + yellow, thick black outline), a coloured rotated stamp, location text at the
   bottom. Not the plainer newer style. No baked-in 3D text from the video in the background frame.
+- **Character goes on the LEFT** (user, Venus): character at the bottom-left (`chX` ≈ 15–30), facing and
+  pointing RIGHT toward the subject/stamp (re-render the pose with `R:"point"`, `facing` > 0 — never `flip`,
+  it mirrors flags/text); bottom location text stays bottom-right (no `botLeft`). Size it (`chH` ≈ 760–880)
+  so it doesn't hide the key subject (e.g. the sun).
 
 ## Reference upgrades (chosen by the user after "The Strangest Tree of WWI" + "Car Stuck on Train Tracks")
 Apply to every new video from Venus onward, ON TOP of everything above:
