@@ -11,6 +11,7 @@ const bell = (f, a, b, c, d) => sm(f, a, b) * (1 - sm(f, c, d));
 const MX = -20000, DXX = 20000;
 const MP = (x, y, z) => [x + MX, y, z], DK = (x, y, z) => [x + DXX, y, z];
 const INSET = { hk: [-0.5, 0.012, 0.45], map: [0.5, 0.012, -0.5], sp: [-0.5, 0.012, 0.45], tr: [0.5, 0.012, -0.5] }, INSET_H = 0.64;
+const abv = (k, f, hk, off, fov) => { const P = DK(...INSET[k]), d = (INSET_H / 2) / Math.tan(25 * Math.PI / 180); return KS(f, [P[0], P[1] + d * hk, P[2] + d * off], P.slice(), fov); }; // above an inset, already facing its final way (no spin near vertical)
 const alignI = (k, F0, fov) => { const P = DK(...INSET[k]), d = (INSET_H / 2) / Math.tan(F0 * Math.PI / 360); return { pos: [P[0], P[1] + d, P[2] + d * 0.002], look: P.slice(), fov, roll: 0 }; };
 const fovZ = (f, a, b, f0, f1) => lerp(f0, f1, smooth(ramp(f, a, b)));
 // Socotra on the map: home (39.2, 14.9); joined to Arabia 20 Mya at offset JOIN
@@ -71,12 +72,12 @@ const soOff = (f) => { const back = sm(f, 284, 318), go = M.easeOut(clamp((f - 3
 const LEDGE = (lx, ly, lz) => { const c = Math.cos(0.35), s = Math.sin(0.35); return [-21 + lx * c + lz * s, ly, 16 - lx * s + lz * c]; };
 const SEQ = {
   hook: [KS(0, [44, 30, 74], [2, 5, 2], 46), KS(48, [24, 13, 40], [0, 5, 0], 46), KS(92, [-6, 5.2, 16], [0, 4.5, 0], 48), KS(124, [-8.4, 3.0, -6.6], [0, 3.0, -0.6], 46), KS(150, [-1.6, 2.3, -3.6], [0.0, 2.05, -0.6], 46), KAf(174, AER.hk, 50)],
-  desk1: () => [KAf(186, alignI('hk', 50, 36), 36), KS(204, DK(-0.35, 1.45, 2.1), DK(-0.15, 0.05, -0.25), 44), KS(232, DK(1.15, 0.8, 0.55), DK(0.45, 0.05, -0.5), 42), KAf(251, alignI('map', 50, 50), 50)],
+  desk1: () => [KAf(186, alignI('hk', 50, 36), 36), abv('hk', 194, 1.3, 0.28, 40), KS(206, DK(-0.35, 1.45, 2.1), DK(-0.15, 0.05, -0.25), 44), KS(230, DK(1.15, 0.8, 0.55), DK(0.45, 0.05, -0.5), 42), abv('map', 242, 1.35, 0.3, 50), KAf(251, alignI('map', 50, 50), 50)],
   map: [KAf(265, AER.map, 36), KS(292, MP(16, 170, 200), MP(10, 0, 4), 48), KS(330, MP(34, 74, 82), MP(32, 0, -6), 46), KS(372, MP(46, 30, 46), MP(38, 0, 12), 44), KS(410, MP(44, 13, 30), MP(39, 1.5, 15), 44), KS(444, MP(40.5, 6.5, 21.5), MP(39.2, 2.0, 15.2), 46)],
   count: [KS(438, [0, 46, 66], [0, 0, 30], 50), KS(470, [0, 15, 60], [0, 0, 34], 46), KS(512, [0, 7.5, 10.5], [0, 1.0, 30], 46), KS(560, [9, 5.5, 9.5], [-1, 1.4, 28], 46), KS(596, LEDGE(0.9, 2.5, 4.4), LEDGE(0, 1.1, 0), 46), KS(650, LEDGE(-0.5, 2.1, 3.4), LEDGE(-0.4, 1.15, 0), 44)],
   tree: [KS(645, [-15, 1.6, 13], [0, 5.5, 0], 48), KS(690, [-7.5, 1.3, 11.5], [0, 5.8, 0], 50), KS(724, [-2, 3.2, 17.5], [0, 6.2, 0], 50), KS(790, [1.5, 3.6, 18.5], [0, 6.4, 0], 50), KS(830, [6.6, 7.4, 10.2], [2.8, 7.6, 1.6], 44), KS(860, [4.6, 5.2, 18.5], [0.6, 5.6, 0], 48), KS(900, [0.5, 5.0, 22.0], [0, 5.4, 0], 50), KS(935, [3.5, 4.2, 18.5], [1, 3.8, 0], 50), KS(965, [9.5, 3.4, 13.5], [2.2, 1.0, 1.5], 50), KS(1000, [7.6, 3.0, 11.0], [1.8, 1.2, 1.4], 48)],
   sap: [KS(1000, [7.6, 3.0, 11.0], [1.8, 1.2, 1.4], 48), KS(1030, [2.9, 1.95, 4.9], [0.3, 1.45, 0.6], 46), KS(1070, [2.0, 1.8, 3.8], [0.1, 1.4, 0.6], 44), KS(1100, [1.35, 1.72, 2.95], [0.05, 1.42, 0.57], 46), KAf(1118, AER.sp, 50)],
-  desk2: () => [KAf(1132, alignI('sp', 50, 36), 36), KS(1152, DK(0.3, 1.95, -2.9), DK(0.3, 1.85, -5.7), 46), KS(1172, DK(-0.95, 0.8, 2.15), DK(-1.4, 0.2, 0.9), 42), KS(1194, DK(0.55, 0.8, 2.45), DK(0.1, 0.22, 1.15), 42), KS(1214, DK(2.2, 0.8, 2.0), DK(1.85, 0.2, 0.75), 42), KAf(1233, alignI('tr', 50, 50), 50)],
+  desk2: () => [KAf(1132, alignI('sp', 50, 36), 36), abv('sp', 1140, 1.3, 0.28, 40), KS(1154, DK(0.3, 1.95, -2.9), DK(0.3, 1.85, -5.7), 46), KS(1172, DK(-0.95, 0.8, 2.15), DK(-1.4, 0.2, 0.9), 42), KS(1194, DK(0.55, 0.8, 2.45), DK(0.1, 0.22, 1.15), 42), KS(1212, DK(2.2, 0.8, 2.0), DK(1.85, 0.2, 0.75), 42), abv('tr', 1224, 1.35, 0.3, 50), KAf(1233, alignI('tr', 50, 50), 50)],
   trouble: [KAf(1247, AER.tr, 36), KS(1280, [16, 6.5, 16], [40, 3, -12], 46), KS(1310, [22, 3.4, 9.5], [42, 2.6, -12], 46), KS(1345, [29, 1.8, 3.2], [40, 1.6, -9], 46), KS(1372, [34.6, 1.6, 2.2], [38.4, 0.7, -3.4], 44), KS(1399, [37.0, 1.5, 3.6], [41, 0.7, -2.2], 46)],
   goats: [KS(1399, [37.0, 1.5, 3.6], [41, 0.7, -2.2], 46), KS(1420, [41, 1.7, 13.5], [47, 0.8, 6], 46), KS(1445, [44.6, 1.25, 10.6], [47.2, 0.55, 6.8], 42), KS(1468, [42, 3.5, 16], [47, 1.0, 6], 46), KS(1499, [30, 11, 30], [46, 1.5, 3], 50)],
 };
@@ -138,7 +139,7 @@ const goatWalk = (T, f, seed, p0, p1, f0, f1, o = {}, extra = {}) => { const k =
   return goat(T, f, seed, p, { step: mv ? stepAt(f, 0.07, seed * 0.13) : 0, ...o }, { flip: p1[0] < p0[0], ...extra }); };
 const lizard = (T, f, i, pos, o = {}) => { const k = { col: o.col || ['#5fb04a', '#4aa06a', '#7ac04a'][i % 3], col2: o.col2 || ['#e8902a', '#d8603a', '#f2c230'][i % 3], k: o.k ?? 0, gold: o.gold }; return { key: 'liz' + JSON.stringify(k), draw: (p) => T.fxLizard(p, k), x: pos[0], y: pos[1], z: pos[2], s: 0.55, pen: false, ground: pos[1], flip: !!o.flip }; };
 const GY = 0.02;
-const actorsAt = (f, T) => { const S = shotAt(f), id = S.id, out = [], Cm = camAt(f), add = (a, far = 220) => { if (a && dist([a.x, a.y, a.z], Cm.pos) < far) out.push(a); };
+const actorsAt = (f, T) => { if (typeof window !== 'undefined' && window.NOACT) return []; const S = shotAt(f), id = S.id, out = [], Cm = camAt(f), add = (a, far = 220) => { if (a && dist([a.x, a.y, a.z], Cm.pos) < far) out.push(a); };
   if (id === 'hook') { const sh = f > 118; add(walker(T, f, 'sA', 601, [-6.0, GY, -6.4], [-2.1, GY, -3.3], 10, 96, { R: sh ? 'point' : f > 96 ? 'wave' : 'hang', L: sh ? 'shield' : 'hang', expr: sh ? 'shock' : 'grin', facing: 0.55 }));
     add(walker(T, f, 'sB', 602, [5.4, GY, -7.0], [2.0, GY, -3.2], 20, 100, { R: f > 100 ? 'carry' : 'hang', L: f > 128 ? 'up' : 'hang', prop: f > 100 ? 'glass' : undefined, expr: f > 128 ? 'laugh' : 'smile', facing: -0.55 }));
     add(person(T, f, 'sC', 603, [0.5, GY, -5.6], { R: f > 60 ? 'palm' : 'wave', L: 'hip', expr: 'grin', facing: 0.1 })); }

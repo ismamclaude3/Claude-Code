@@ -29,7 +29,7 @@ function worldState(S, f, C) {
       I.umb.traverse((o) => { if (o.material) { const m = o.material; if (m.userData.op0 === undefined) m.userData.op0 = m.transparent ? m.opacity : 1; m.transparent = true; m.opacity = m.userData.op0 * Um.k; } }); }
     I.wet.material.opacity = 0.75 * (U.wet ?? 0); I.wet.visible = (U.wet ?? 0) > 0.01; I.dry.material.opacity = U.dry ?? 0; I.dry.visible = (U.dry ?? 0) > 0.01;
     const ck = U.cut ?? 0; I.slash.visible = ck > 0.01; { const arc = Math.max(0.02, 0.62 * ck); if (Math.abs((I.slash.userData.arc ?? -1) - arc) > 0.004) { I.slash.userData.arc = arc; I.slash.geometry.dispose(); I.slash.geometry = new THREE.TorusGeometry(I.slash.userData.Rc + 0.004, 0.014, 6, 24, arc); I.slash.rotation.set(Math.PI / 2, 0, Math.PI / 2 - arc / 2 + 0.05); } } const oz = U.ooze ?? 0;
-    I.drips.forEach((d) => { const k = _ss(oz * 40 - d.userData.d0, 0, 30); d.visible = k > 0.01; const L = Math.max(0.02, k * d.userData.L); d.scale.set(0.8, L, 0.45); d.position.y = I.cut[1] - 0.02 - L / 2; });
+    I.drips.forEach((d) => { const k = _ss(oz * 40 - d.userData.d0, 0, 30); d.visible = k > 0.01; const TS = window.THUMBSAP || 1; const L = Math.max(0.02, k * d.userData.L) * TS; d.scale.set(0.8 * Math.sqrt(TS), L, 0.45); d.position.y = I.cut[1] - 0.02 - L / 2; });
     const od = U.oldOoze ?? 1; I.oldDrips.forEach((d, i) => { const L = d.userData.L * (0.85 + 0.15 * od) + 0.04 * Math.sin(t * 1.3 + i); d.scale.set(1, L, 0.45); d.position.y = 2.1 - 0.06 - L / 2; });
     // falling sap drops from the fresh cut
     if (!SAPF) { SAPF = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), I.drips[0].material, 12); SAPF.frustumCulled = false; SAPF.castShadow = false; I.lift.add(SAPF); }
