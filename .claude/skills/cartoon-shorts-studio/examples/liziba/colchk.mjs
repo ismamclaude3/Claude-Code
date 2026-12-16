@@ -1,0 +1,7 @@
+import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const [,, spec, step = '2'] = process.argv; const frames = []; for (const part of spec.split(',')) { const [a, b] = part.split('-').map(Number); for (let f = a; f <= (b ?? a); f += +step) frames.push(f); }
+const root = path.resolve('web'); const srv = http.createServer((q, s) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(p)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': p.endsWith('.js') ? 'text/javascript' : 'text/html' }); fs.createReadStream(p).pipe(s); }).listen(0); await new Promise(r => srv.on('listening', r));
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); const pg = await b.newPage({ viewport: { width: 270, height: 480 } }); pg.on('pageerror', e => console.log('ERR', e.message));
+await pg.goto(`http://localhost:${srv.address().port}/index.html`); await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 180000 });
+const agg = {}; for (const f of frames) { const r = await pg.evaluate((f) => window.colCheck(f), f); for (const x of r) { const k = x.key + ' @' + x.box.map((v) => v.toFixed(1)).join(','); (agg[k] ??= []).push(f); } }
+for (const [k, v] of Object.entries(agg)) console.log(v[0], v[v.length - 1], v.length, k); console.log('done', frames.length); await b.close(); srv.close();
