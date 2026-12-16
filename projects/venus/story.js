@@ -163,7 +163,6 @@ const worldAt = (f) => { const S = shotAt(f), id = S.id, W = { sets: S.sets }, t
   if (id === 'size') { t3('venus', 196, 252, [0, 14.2, 0], { half: 11 }); t3('earth', 206, 252, [3, -38.6, 4], { half: 11 }); }
   if (id === 'slow') t3('slow', 266, 320, [-24, 12.5, -300], { half: 14 });
   if (id === 'cut') t3('acid', 1088, 1155, [-400, 16.2, 3], { half: 13 });
-  if (id === 'hot') t3('hot', 1166, 1240, S_(5.0, 2.95, 3.6), { half: 1.6 });
   if (id === 'clouds4') t3('four', 1458, 1531, [0, 15.5, 0], { half: 10 });
   if (id === 'desk2') t3('why', 1546, 1590, add3(orrP('ven', f), [0, 0.3, 0]), { half: 0.35 });
   W.t3 = T3; return W; };
@@ -217,7 +216,7 @@ const fxAt = (f, T) => {
   const stat = (key, big, lab, f0, f1, sy, col = '#ffd84a', o = {}) => { const k = clamp((f - f0) / 12); UI(key + big + q(k, 2), (p) => T.fxStat(p, big, lab, col, k), f0, f1, { kind: 'card', sy, s: o.s ?? 0.62, inF: 4, outF: 8, ...o }); };
   const count = (key, n0, n1, lab, f0, f1, sy, col, fmt = (v) => Math.round(v).toLocaleString('en-US'), o = {}) => { const v = lerp(n0, n1, sm(f, f0 + 2, f0 + Math.min(o.dur || 40, (f1 - f0) * 0.7))); stat(key, fmt(v), lab, f0, f1, sy, col, o); };
   const gauge = (key, lv, title, val, f0, f1, sy, col) => { if (f < f0 || f > f1) return; UI(key + q(lv, 2) + val, (p) => T.fxGauge(p, lv, title, val, col), f0, f1, { kind: 'card', sy, s: 0.48 }); };
-  const thermo = (key, lv, txt, f0, f1, sy, sx = 0) => { if (f < f0 || f > f1) return; UI(key + q(lv, 2), (p) => T.fxThermo(p, lv, txt), f0, f1, { kind: 'card', sx, sy, s: 0.5 }); };
+  const thermo = (key, lv, txt, f0, f1, sy, sx = 0, sc = 0.5) => { if (f < f0 || f > f1) return; UI(key + q(lv, 2), (p) => T.fxThermo(p, lv, txt), f0, f1, { kind: 'card', sx, sy, s: sc }); };
   if (id === 'hook') { stamp('dy', '1 DAY > 1 YEAR', 16, 62, 0, 0.5, '#e2363b'); plain('sw', 'THE SUN RISES', 64, 108, 0.62, 0.46, '#ffffff', 'IN THE WEST', { size: 120 }); }
   if (id === 'roof') { hand('nb', 'our next-door neighbour', 110, 172, -0.64, 0.6); }
   if (id === 'size') label('sz', 'ALMOST THE SAME SIZE', 208, 250, 0, 0.74, 0.46, '#1e2430', '#ffd84a', 'VENUS 12,104 km  •  EARTH 12,742 km');
@@ -229,7 +228,7 @@ const fxAt = (f, T) => {
     plain('sl', '...SLOWLY', 876, 904, -0.62, 0.42, '#ffd84a', '', { size: 110 }); count('117', 0, 117, 'EARTH DAYS: SUNRISE TO SUNRISE', 910, 1016, 0.74, '#ffd84a', undefined, { dur: 80, s: 0.5 });
     plain('ny', "NOT THAT YOU'D SEE IT", 1024, 1072, 0.74, 0.42, '#ffffff', '', { size: 110 }); if (f > 905 && f < 995) push(FX('z' + (Math.floor(f / 8) % 3), (p) => T.fxZ(p, (f % 24) / 24), S_(-1.95, 1.75, 8.9), 0.55, { face: 'cam' })); }
   if (id === 'cut') label('ac', 'THICK CLOUDS', 1082, 1150, 0, -0.72, 0.44, '#e8c048', '#241726', 'HIDE THE SKY');
-  if (id === 'hot') { thermo('th', sm(f, 1160, 1215), f > 1200 ? '465°C' : '', 1158, 1240, 0.5, 0.55); stamp('ml', 'MELTS LEAD!', 1244, 1278, 0, -0.62, '#e2363b');
+  if (id === 'hot') { thermo('th', sm(f, 1160, 1190), f > 1172 ? '465°C' : '', 1158, 1198, 0.6, 0.62, 0.36); stamp('ml', 'MELTS LEAD!', 1244, 1278, 0, -0.62, '#e2363b');
     gauge('pr', sm(f, 1282, 1320), 'AIR PRESSURE', f > 1305 ? '90× EARTH' : '', 1280, 1362, 0.5, '#e2363b');
     if (f > 1170 && f < 1300) push(FX('sw' + (Math.floor(f / 6) % 2), (p) => T.fxSweat(p), S_(5.05, 1.85 - ((f % 18) / 18) * 0.25, 5.9), 0.5, { face: 'cam' }));
     if (f > 1240 && f < 1300) push(FX('st' + q(((f - 1240) % 30) / 30, 1), (p) => T.fxSteam(p, ((f - 1240) % 30) / 30), S_(4.9, 1.2, 3.7), 0.9, { face: 'cam', alpha: 0.8 })); }
