@@ -40,6 +40,8 @@ animated explainer, youtube shorts, shorts
    Character on the LEFT (user preference): add `"chX":20,"chH":800` and render the pose pointing right
    (`"R":"point","facing":0.4`). Other options: `chX`/`chH` (character x / height px), `stampX`, `stampY`,
    `zoom`, `off` [x,y], `flip` (avoid: mirrors flags/text), `botLeft` (bottom text at left; not with a left character).
+   To change which side something is on, never mirror the background: re-render it with `window.CAMO`
+   ({pos,look,fov}, absolute coords) via `PRE=` (and a story.js copy for light overrides) — see projects/venus/phase5-6-venus.md.
 4. Look at it: text inside the frame, character not covering the subject, stamp not over text.
    1080×1920 JPEG. Delivered thumbnails: Liziba (grandma pointing, "A TRAIN DRIVES / INTO THIS BUILDING",
    green "19 FLOORS" stamp), Nauru (islander, "RICH FROM / BIRD POOP?!", red "THEN IT RAN OUT").

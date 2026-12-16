@@ -36,3 +36,11 @@ character (on the LEFT, pointing right) `node ../tcx.mjs '{"vR2": ["vA", {"L":"h
 spec `{"top":[["A DAY LONGER",150,150,[255,255,255]],["THAN A YEAR?!",300,150,[255,214,0]]],
 "bot":[["VENUS",1640,120,[255,255,255]],["2ND PLANET",1780,70,[255,214,0]]],
 "stamp":"SUN RISES IN THE WEST","stampY":500,"stampCol":[220,40,40],"sat":1.2,"chX":30,"chH":760}`
+
+### Revision 2 — sun on the right (user: "flip the image so the sun is on the other side")
+Not a mirror flip (that would mirror the WEST/EAST lettering). Background re-rendered from the far side of the
+double-sided signpost with the sun swung a little so the sign reads front-on: web copy with actors hidden and
+`story.js` patched to `L.az = window.SUNAZ ?? P.az` / `sunAz: window.SUNAZ ?? P.az`, then
+`PRE="window.NOACT=1; window.SUNAZ=170; window.CAMO={pos:[6001.3,1.25,3.6],look:[5991.855,2.55,6.886],fov:44}" UI=none DS=1 node render.mjs <dir> 70-70`.
+Compose: same spec with `"chX":30,"chH":760,"stampY":490,"zoom":1.1,"off":[0.6,0.05]` → character left,
+signpost centre (WEST pointing right), sun right.
