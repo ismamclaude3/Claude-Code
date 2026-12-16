@@ -9,7 +9,7 @@ const sm = (f, a, b) => smooth(ramp(f, a, b));
 const bell = (f, a, b, c, d) => sm(f, a, b) * (1 - sm(f, c, d));
 const SX = 6000, RX = 12000;
 const S_ = (x, y, z) => [x + SX, y, z], R_ = (x, y, z) => [x + RX, y, z], DK = (x, y, z) => [x + 20000, y, z];
-const INSET = { race: [-2.6, 0.012, 1.2], sun: [1.0, 0.012, 0.55], v4: [-1.2, 0.012, 1.6] }, INSET_H = 0.64;
+const INSET = { race: [-1.0, 0.012, 0.75], sun: [1.0, 0.012, 0.55], v4: [-1.2, 0.012, 1.6] }, INSET_H = 0.64;
 const alignI = (k, F0, fov) => { const P = DK(...INSET[k]), d = (INSET_H / 2) / Math.tan(F0 * Math.PI / 360); return { pos: [P[0], P[1] + d, P[2] + d * 0.002], look: P.slice(), fov, roll: 0 }; };
 const fovZ = (f, a, b, f0, f1) => lerp(f0, f1, smooth(ramp(f, a, b)));
 export const AER = {
@@ -83,8 +83,8 @@ const orrA = (k, f) => ORR[k][0] + ORR[k][1] * (f - 604) / 30;
 const orrP = (k, f) => { const a = orrA(k, f), R = ORR[k][2]; return DK(R * Math.cos(a), ORR[k][3], -1.2 - R * Math.sin(a)); };
 
 // ---------- orbit model (race) ----------
-const spinK = (f) => (f < 418 ? sm(f, 352, 412) : f < 424 ? 1 : 0.926 * sm(f, 452, 500));
-const orbU = (f) => sm(f, 452, 500);
+const spinK = (f) => (f < 418 ? sm(f, 352, 412) : f < 424 ? 1 : 0.926 * sm(f, 458, 506));
+const orbU = (f) => sm(f, 458, 506);
 
 // ---------- camera ----------
 const KS = (f, pos, look, fov, extra = {}) => ({ f, pos, look, fov, ...extra });
@@ -95,8 +95,8 @@ const SEQ = {
   roof: [KS(98, R_(3.6, 0.4, 5.6), R_(-1.0, 1.3, 0.6), 44), KS(128, R_(1.8, 1.2, 3.4), R_(-0.8, 1.2, 0.5), 44), KS(150, R_(0.5, 1.35, 1.6), R_(-1.0, 1.2, 0.66), 42), KS(168, R_(-0.72, 1.17, 0.76), R_(-1.5, 1.4, 0.45), 40), KS(176, R_(-0.88, 1.12, 0.70), R_(-1.9, 1.5, 0.38), 36)],
   size: [KS(168, [1.5, 3, 24], [0, 0.5, 0], 38), KS(205, [5, -1, 40], [0, -6, 1], 42), KS(258, [15, -11, 74], [1.5, -12.5, 2], 46)],
   slow: [KS(246, [66, 7, -258], [48, 0, -300], 44), KS(285, [24, 6, -264], [10, 0, -300], 44), KS(326, [-14, 5, -266], [-24, 0.5, -300], 44)],
-  race: [KS(314, [24, 60, 438], [0, 48, 400], 44), KS(350, [18, 55, 424], [0, 48.5, 400], 42), KS(412, [12, 52, 416], [0, 48.5, 400], 40), KS(446, [60, 40, 480], [6, 26, 400], 46), KS(500, [104, 10, 506], [2, 2, 400], 50), KS(560, [108, 9, 502], [0, 0.5, 400], 50), KAf(596, AER.race, 50)],
-  desk1: () => [KAf(612, alignI('race', 50, 36), 36), KS(640, DK(0.5, 0.55, 1.3), DK(0.1, 0.65, -0.9), 44), KS(690, DK(1.2, 0.5, 0.75), DK(0.1, 0.7, -0.9), 44), KS(722, add3(orrP('ven', 722), [0.5, 0.1, 0.75]), orrP('ven', 722), 42), KS(743, add3(orrP('ven', 743), [0.35, 0.1, 0.5]), orrP('ven', 743), 40), KS(751, DK(0.55, 1.45, 0.3), DK(0.95, 0.0, 0.55), 46), KAf(762, alignI('sun', 50, 50), 50)],
+  race: [KS(314, [24, 60, 438], [0, 48, 400], 44), KS(350, [18, 55, 424], [0, 48.5, 400], 42), KS(412, [12, 52, 416], [0, 48.5, 400], 40), KS(446, [60, 40, 480], [6, 26, 400], 46), KS(470, [104, 10, 506], [7.4, 2, 395.8], 56), KS(560, [108, 9, 502], [5, 0.5, 396.2], 54), KAf(596, AER.race, 50)],
+  desk1: () => [KAf(612, alignI('race', 50, 36), 36), KS(628, DK(-1.0, 1.65, 2.25), DK(-0.7, 0.15, -0.05), 44), KS(654, DK(0.5, 0.55, 1.3), DK(0.1, 0.65, -0.9), 44), KS(690, DK(1.2, 0.5, 0.75), DK(0.1, 0.7, -0.9), 44), KS(722, add3(orrP('ven', 722), [0.5, 0.1, 0.75]), orrP('ven', 722), 42), KS(743, add3(orrP('ven', 743), [0.35, 0.1, 0.5]), orrP('ven', 743), 40), KS(751, DK(0.55, 1.45, 0.3), DK(0.95, 0.0, 0.55), 46), KAf(762, alignI('sun', 50, 50), 50)],
   sun: [KAf(778, AER.sun, 36), KS(810, S_(2.2, 1.2, 9.6), S_(-6, 3.4, 8.4), 44), KS(852, S_(1.2, 1.4, 12.0), S_(-2, 6, 2), 46), KS(876, S_(0.6, 1.2, 12.6), S_(-0.4, 14, -2), 52), KS(902, S_(0.8, 1.4, 12.6), S_(2, 9, 0), 50),
     KS(940, S_(0.8, 1.6, 12.6), S_(-2.1, 2.3, 8.8), 40), KS(990, S_(0.4, 1.5, 12.2), S_(-2.2, 2.2, 8.8), 38), KS(1020, S_(1.4, 1.5, 10.4), S_(-6, 2.8, 8.4), 44), KS(1046, S_(1.0, 2.4, 10.4), S_(-2, 30, 4), 50), KS(1082, S_(0.8, 70, 8), S_(0.6, 140, -8), 56)],
   cut: [KS(1068, [-398, 6, 20], [-401, 3.5, 2], 40), KS(1110, [-393, 5, 32], [-400, 0.5, 0], 44), KS(1160, [-390, 3, 40], [-400, 0, 0], 46)],
@@ -219,7 +219,7 @@ const fxAt = (f, T) => {
   if (id === 'roof') { hand('nb', 'our next-door neighbour', 110, 172, -0.64, 0.6); }
   if (id === 'size') label('sz', 'ALMOST THE SAME SIZE', 208, 250, 0, 0.74, 0.46, '#1e2430', '#ffd84a', 'VENUS 12,104 km  •  EARTH 12,742 km');
   if (id === 'slow') label('sl', 'SPINS SLOWER THAN', 258, 318, 0, -0.7, 0.44, '#e2363b', '#ffffff', 'ANY OTHER PLANET');
-  if (id === 'race') { count('sp', 0, 243, 'EARTH DAYS TO SPIN ONCE', 330, 420, 0.66, '#ff6a8a', undefined, { dur: 82, s: 0.5 }); count('yr', 0, 225, 'EARTH DAYS TO CIRCLE THE SUN', 428, 508, 0.66, '#ffd84a', undefined, { dur: 72, s: 0.5 });
+  if (id === 'race') { count('sp', 0, 243, 'EARTH DAYS TO SPIN ONCE', 330, 420, 0.66, '#ff6a8a', undefined, { dur: 82, s: 0.5 }); count('yr', 0, 225, 'EARTH DAYS TO CIRCLE THE SUN', 434, 510, 0.66, '#ffd84a', undefined, { dur: 72, s: 0.5 });
     stamp('dy', 'DAY > YEAR', 514, 596, 0, -0.52, '#e2363b'); hand('nt', 'not even one full turn yet', 530, 594, 0.7, 0.5); }
   if (id === 'desk1') { label('ww', 'IT SPINS THE WRONG WAY', 612, 660, 0, 0.74, 0.46, '#e2363b', '#ffffff'); label('eo', 'EVERY OTHER PLANET', 668, 722, 0, 0.74, 0.46, '#2f8a4a', '#ffffff', 'TURNS THIS WAY'); stamp('bk', 'BACKWARDS!', 728, 766, 0, -0.5, '#e2363b'); }
   if (id === 'sun') { hand('st', 'stand on Venus...', 774, 806, -0.64, 0.56); label('w', 'SUNRISE: WEST', 808, 850, 0, 0.74, 0.44, '#e86a2a', '#ffffff'); label('e', 'SUNSET: EAST', 858, 900, 0, 0.74, 0.44, '#1f6ab8', '#ffffff');

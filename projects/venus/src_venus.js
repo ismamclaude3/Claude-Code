@@ -274,7 +274,7 @@ const DESK = group(20000, 0, 0); SET.desk = DESK; MK.DK = {};
   const sArrow = (sp, R, col, dir) => { const G = group(0, 0, 0, sp); add(new THREE.TorusGeometry(R, R * 0.07, 8, 48, Math.PI * 1.5), toon({ color: col, emissive: new THREE.Color(col), emissiveIntensity: 0.6 }), 0, 0, 0, G, { cast: false }).rotation.x = Math.PI / 2; const cn = add(new THREE.ConeGeometry(R * 0.2, R * 0.45, 12), toon({ color: col, emissive: new THREE.Color(col), emissiveIntensity: 0.6 }), 0, 0, R, G, { cast: false }); cn.rotation.set(0, 0, dir > 0 ? Math.PI / 2 : -Math.PI / 2); G.visible = false; return G; };
   MK.DK.arV = sArrow(vsp, 0.17, '#e2363b', -1); MK.DK.arE = sArrow(MK.DK.ear.sp, 0.18, '#2fae4a', 1); MK.DK.arM = sArrow(MK.DK.mar.sp, 0.12, '#2fae4a', 1); MK.DK.arR = sArrow(MK.DK.mer.sp, 0.09, '#2fae4a', 1);
   col(-0.6, 0.6, 0, 1.2, -1.8, -0.6, 20000); }
-MK.INSET_H = 0.64; MK.INSET = { race: [-2.6, 0.012, 1.2], sun: [1.0, 0.012, 0.55], v4: [-1.2, 0.012, 1.6] };
+MK.INSET_H = 0.64; MK.INSET = { race: [-1.0, 0.012, 0.75], sun: [1.0, 0.012, 0.55], v4: [-1.2, 0.012, 1.6] };
 for (const k of Object.keys(MK.INSET)) { const im = await loadImg(`tex/in_${k}.jpg`); const [x, y, z] = MK.INSET[k]; wb(x - 0.2, x + 0.2, 0.004, y - 0.002, z - 0.34, z + 0.34, toon({ color: '#fbf8f0' }), DESK); const m = add(new THREE.PlaneGeometry(0.36, 0.64), toon({ map: imTex(im), roughness: 0.95, envK: 0.3 }), x, y, z, DESK, { cast: false }); m.rotation.x = -Math.PI / 2; }
 
 // 3D text infographics
