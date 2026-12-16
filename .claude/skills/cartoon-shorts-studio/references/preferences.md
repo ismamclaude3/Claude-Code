@@ -61,3 +61,19 @@ These were stated by the user, many of them repeatedly. Treat each as a hard req
   background, one big shocked/pointing cartoon character that matches the video's characters, huge
   2-line top text (white + yellow, thick black outline), a coloured rotated stamp, location text at the
   bottom. Not the plainer newer style. No baked-in 3D text from the video in the background frame.
+
+## Reference upgrades (chosen by the user after "The Strangest Tree of WWI" + "Car Stuck on Train Tracks")
+Apply to every new video from Venus onward, ON TOP of everything above:
+1. **Wet reflective ground + long low-sun shadows**: puddles/wet surfaces reflecting the sky almost
+   everywhere it makes sense; low golden sun, long hard shadows, warm ground vs cool sky, rim light.
+2. **Continuous-camera transitions** — fly-through from place to place, push into a texture and pull out
+   in the new scene, follow an object (e.g. a bullet) to the next place. **Keep all the old camera
+   movements and paper transitions too**; mix old and new.
+3. **Exploded views and cutaways** as the main explainer device (split objects apart, peel layers,
+   underground/inside sections, tabletop models).
+4. **Lots of debris/particles**: chips, sparks, dust, splashes, shards, plus small camera shakes on impacts.
+5. **More physical acting**: run cycles, falls, crawls, pointing, an expression change on almost every line.
+6. **Text inside the world** (signs, banners, newspapers, pinned notes) + a callback ending — **combined
+   with the old text styles** (boxes, 3D, floating, stamps) and 2D/3D infographics.
+- Not chosen: one-word captions → **no word-by-word captions**.
+- Avoid from the references: captions over faces, depth of field so heavy it hides detail, no infographics.
