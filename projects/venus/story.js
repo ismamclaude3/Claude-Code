@@ -9,7 +9,7 @@ const sm = (f, a, b) => smooth(ramp(f, a, b));
 const bell = (f, a, b, c, d) => sm(f, a, b) * (1 - sm(f, c, d));
 const SX = 6000, RX = 12000;
 const S_ = (x, y, z) => [x + SX, y, z], R_ = (x, y, z) => [x + RX, y, z], DK = (x, y, z) => [x + 20000, y, z];
-const INSET = { race: [-1.0, 0.012, 0.75], sun: [1.0, 0.012, 0.55], v4: [-1.2, 0.012, 1.6] }, INSET_H = 0.64;
+const INSET = { race: [-1.0, 0.012, 0.75], sun: [1.0, 0.012, 0.55], v4: [-0.3, 0.012, 1.0] }, INSET_H = 0.64;
 const alignI = (k, F0, fov) => { const P = DK(...INSET[k]), d = (INSET_H / 2) / Math.tan(F0 * Math.PI / 360); return { pos: [P[0], P[1] + d, P[2] + d * 0.002], look: P.slice(), fov, roll: 0 }; };
 const fovZ = (f, a, b, f0, f1) => lerp(f0, f1, smooth(ramp(f, a, b)));
 export const AER = {
@@ -43,8 +43,7 @@ export const DISS = DISS0.map(([a, b]) => [a, b]);
 // ---------- sun on the Venus plain (shared by light + the glow under the clouds) ----------
 // west = -x (az 180). Time-lapse: rises 805, sets 895 in the east (az 360), night, rises again ~1000.
 const sunPath = (f) => { if (f < 805) return { az: 180, el: 2 + 4 * sm(f, 0, 110), day: 0.25 + 0.25 * sm(f, 0, 110) };
-  if (f < 852) { const k = sm(f, 805, 852); return { az: 180 + 22 * k, el: 3 + 22 * k, day: 0.5 + 0.3 * k }; }
-  if (f < 900) { const k = sm(f, 852, 897); return { az: 202 + 158 * k, el: 25 + 35 * Math.sin(Math.PI * k) - 22 * k, day: 0.8 }; }
+  if (f < 900) { const k = sm(f, 805, 897); return { az: 180 + 104 * k, el: 6 + 35 * Math.sin(Math.PI * k) - 6 * k, day: 0.5 + 0.3 * Math.min(1, 2 * k) }; }
   if (f < 995) return { az: 360, el: -4, day: 0 };
   return { az: 180, el: 1 + 10 * sm(f, 995, 1060), day: 0.35 * sm(f, 995, 1040) }; };
 
@@ -72,6 +71,7 @@ const surfLight = (f) => { const P = sunPath(f); let L;
   if (f < 805) L = { ...LIGHTS.vDawn }; else if (f < 900) L = f < 880 ? mixL(LIGHTS.vDawn, LIGHTS.vDay, sm(f, 805, 852)) : mixL(LIGHTS.vDay, LIGHTS.vDusk, sm(f, 880, 897));
   else if (f < 995) L = mixL(LIGHTS.vDusk, LIGHTS.vNight, sm(f, 897, 918)); else L = mixL(LIGHTS.vNight, LIGHTS.vDawn, sm(f, 995, 1030));
   L.az = P.az; L.el = Math.max(P.el, f >= 900 && f < 995 ? 30 : 2);
+  const glare = bell(f, 810, 824, 856, 872); if (glare > 0) { L.sunI *= 1 - 0.55 * glare; L.env *= 1 - 0.5 * glare; L.bloom *= 1 - 0.35 * glare; L.expo *= 1 - 0.08 * glare; } // camera faces the sun: tame glare on the glossy ground
   const nightK = f >= 897 && f < 1030 ? bell(f, 897, 918, 995, 1030) : 0; if (nightK > 0) L.spots = [{ p: S_(0, 6.6, -3.2), t: S_(0.5, 0.4, 3.0), c: '#ffe0b0', i: 30 * nightK, r: 24, ang: 0.8, pen: 0.7 }];
   return L; };
 const lightFor = (S, f) => { const L = S.light === 'vDyn' ? surfLight(f) : { ...LIGHTS[S.light] }; const Cm = camAt(f);
@@ -90,6 +90,9 @@ const orbU = (f) => sm(f, 458, 506);
 const KS = (f, pos, look, fov, extra = {}) => ({ f, pos, look, fov, ...extra });
 const KAf = (f, c, fov) => KS(f, c.pos, c.look, fov);
 
+// camera keys that track the rising sun (826-850): look along the sun direction, pitched 10 deg below it
+const sunFollow = () => [826, 838, 850].map((f, i) => { const P = sunPath(f), az = P.az * Math.PI / 180, el = (P.el - 10) * Math.PI / 180; const pos = [S_(1.6, 0.9, 11.4), S_(0.2, 0.7, 13.4), S_(-1.4, 0.6, 15.0)][i];
+  return KS(f, pos, add3(pos, [Math.cos(az) * Math.cos(el) * 10, Math.sin(el) * 10, Math.sin(az) * Math.cos(el) * 10]), 56); });
 const SEQ = {
   hook: [KS(0, S_(2.6, 0.55, 7.4), S_(-6, 1.9, 6.4), 42), KS(50, S_(1.5, 1.0, 7.3), S_(-6, 2.3, 6.3), 43), KS(112, S_(0.6, 2.0, 7.8), S_(-6.5, 3.0, 6.0), 46)],
   roof: [KS(98, R_(3.6, 0.4, 5.6), R_(-1.0, 1.3, 0.6), 44), KS(128, R_(1.8, 1.2, 3.4), R_(-0.8, 1.2, 0.5), 44), KS(150, R_(0.5, 1.35, 1.6), R_(-1.0, 1.2, 0.66), 42), KS(168, R_(-0.72, 1.17, 0.76), R_(-1.5, 1.4, 0.45), 40), KS(176, R_(-0.88, 1.12, 0.70), R_(-1.9, 1.5, 0.38), 36)],
@@ -97,13 +100,13 @@ const SEQ = {
   slow: [KS(246, [66, 7, -258], [48, 0, -300], 44), KS(285, [24, 6, -264], [10, 0, -300], 44), KS(326, [-14, 5, -266], [-24, 0.5, -300], 44)],
   race: [KS(314, [24, 60, 438], [0, 48, 400], 44), KS(350, [18, 55, 424], [0, 48.5, 400], 42), KS(412, [12, 52, 416], [0, 48.5, 400], 40), KS(446, [60, 40, 480], [6, 26, 400], 46), KS(470, [104, 10, 506], [7.4, 2, 395.8], 56), KS(560, [108, 9, 502], [5, 0.5, 396.2], 54), KAf(596, AER.race, 50)],
   desk1: () => [KAf(612, alignI('race', 50, 36), 36), KS(628, DK(-1.0, 1.65, 2.25), DK(-0.7, 0.15, -0.05), 44), KS(654, DK(0.5, 0.55, 1.3), DK(0.1, 0.65, -0.9), 44), KS(690, DK(1.2, 0.5, 0.75), DK(0.1, 0.7, -0.9), 44), KS(722, add3(orrP('ven', 722), [0.5, 0.1, 0.75]), orrP('ven', 722), 42), KS(743, add3(orrP('ven', 743), [0.35, 0.1, 0.5]), orrP('ven', 743), 40), KS(751, DK(0.55, 1.45, 0.3), DK(0.95, 0.0, 0.55), 46), KAf(762, alignI('sun', 50, 50), 50)],
-  sun: [KAf(778, AER.sun, 36), KS(810, S_(2.2, 1.2, 9.6), S_(-6, 3.4, 8.4), 44), KS(852, S_(1.2, 1.4, 12.0), S_(-2, 6, 2), 46), KS(876, S_(0.6, 1.2, 12.6), S_(-0.4, 14, -2), 52), KS(902, S_(0.8, 1.4, 12.6), S_(2, 9, 0), 50),
-    KS(940, S_(0.8, 1.6, 12.6), S_(-2.1, 2.3, 8.8), 40), KS(990, S_(0.4, 1.5, 12.2), S_(-2.2, 2.2, 8.8), 38), KS(1020, S_(1.4, 1.5, 10.4), S_(-6, 2.8, 8.4), 44), KS(1046, S_(1.0, 2.4, 10.4), S_(-2, 30, 4), 50), KS(1082, S_(0.8, 70, 8), S_(0.6, 140, -8), 56)],
+  sun: [KAf(778, AER.sun, 36), KS(810, S_(2.2, 1.2, 9.6), S_(-6, 3.4, 8.4), 44), ...sunFollow(), KS(866, S_(-2.6, 0.5, 16.0), S_(-3.0, 6.3, 4.0), 62), KS(890, S_(-2.6, 0.5, 16.0), S_(-2.2, 6.0, 4.0), 62), KS(906, S_(-2.4, 0.7, 15.4), S_(-2.0, 3.6, 4.0), 56),
+    KS(940, S_(1.76, 1.9, 13.1), S_(-1.4, 1.6, 8.45), 44), KS(990, S_(1.5, 1.8, 12.9), S_(-1.5, 1.5, 8.45), 42), KS(1020, S_(1.4, 1.5, 10.4), S_(-5.8, 2.8, 7.7), 44), KS(1046, S_(1.0, 2.4, 10.4), S_(-8, 7.7, 8.6), 50), KS(1082, S_(0.8, 70, 8), S_(0.6, 140, -8), 56)],
   cut: [KS(1068, [-398, 6, 20], [-401, 3.5, 2], 40), KS(1110, [-393, 5, 32], [-400, 0.5, 0], 44), KS(1160, [-390, 3, 40], [-400, 0, 0], 46)],
-  hot: [KS(1148, S_(5.4, 12, 12), S_(5.2, 0.8, 4.0), 48), KS(1195, S_(5.2, 2.0, 10.6), S_(5.1, 1.1, 4.2), 44), KS(1240, S_(5.6, 1.5, 5.7), S_(4.9, 0.95, 3.6), 36), KS(1278, S_(5.3, 1.8, 10.0), S_(5.3, 1.1, 4.0), 44), KS(1330, S_(5.3, 2.1, 11.8), S_(5.3, 1.3, 4.2), 46), KS(1372, S_(5.3, 9, 12), S_(5.2, 30, 0), 52)],
+  hot: [KS(1148, S_(5.4, 12, 12), S_(5.2, 0.8, 4.0), 48), KS(1195, S_(5.2, 1.9, 9.2), S_(5.2, 1.15, 3.2), 46), KS(1240, S_(5.6, 1.5, 5.7), S_(4.9, 0.95, 3.6), 36), KS(1278, S_(5.3, 1.8, 10.0), S_(5.3, 1.1, 4.0), 44), KS(1330, S_(5.3, 2.1, 11.8), S_(5.3, 1.3, 4.2), 46), KS(1372, S_(5.3, 9, 12), S_(5.2, 30, 0), 52)],
   clouds4: [KS(1358, [2, 12.5, 6], [-6, 11, -4], 46), KS(1400, [3, 8, 24], [0, 0.5, 0], 44), KS(1460, [10, 6, 30], [0, 1, 0], 44), KS(1531, AER.v4.pos, AER.v4.look, 50)],
 };
-SEQ.desk2 = () => { const V = (f) => orrP('ven', f); const K = [KAf(1540, alignI('v4', 50, 36), 36), KS(1560, DK(0.6, 1.5, 0.9), DK(0, 1.0, -1.1), 44)]; const P = V(1590), c = DK(0.6, 1.5, 0.9), d = norm(sub(c, P));
+SEQ.desk2 = () => { const V = (f) => orrP('ven', f); const K = [KAf(1540, alignI('v4', 50, 36), 36), KS(1554, DK(-0.3, 1.45, 2.3), DK(-0.1, 0.35, 0.0), 44)]; const P = V(1590), c = DK(0.6, 1.5, 0.9), d = norm(sub(c, P));
   K.push(KS(1578, add3(V(1578), mul(norm(sub(c, V(1578))), 0.9)), V(1578), 42)); K.push(KS(1596, add3(P, mul(d, 0.3)), P, 44)); return K; };
 SEQ.crash = [KS(1590, [0.5, 2.8, 28], [0, 0, 0], 44), KS(1625, [10, 6, 34], [2, 1, 0], 46), KS(1660, [8, 5, 40], [0, 0, 0], 46), KS(1700, [-6, 6, 40], [0, 0, 0], 46), KS(1760, [-14, 8, 36], [0, 1, 0], 46), KS(1828, [-10, 14, 30], [0, 2, 0], 46)];
 SEQ.brake = SEQ.crash;
@@ -160,7 +163,7 @@ const worldAt = (f) => { const S = shotAt(f), id = S.id, W = { sets: S.sets }, t
   if (id === 'size') { t3('venus', 196, 252, [0, 14.2, 0], { half: 11 }); t3('earth', 206, 252, [3, -38.6, 4], { half: 11 }); }
   if (id === 'slow') t3('slow', 266, 320, [-24, 12.5, -300], { half: 14 });
   if (id === 'cut') t3('acid', 1088, 1155, [-400, 16.2, 3], { half: 13 });
-  if (id === 'hot') t3('hot', 1166, 1240, S_(5.0, 2.55, 3.6), { half: 1.6 });
+  if (id === 'hot') t3('hot', 1166, 1240, S_(5.0, 2.95, 3.6), { half: 1.6 });
   if (id === 'clouds4') t3('four', 1458, 1531, [0, 15.5, 0], { half: 10 });
   if (id === 'desk2') t3('why', 1546, 1590, add3(orrP('ven', f), [0, 0.3, 0]), { half: 0.35 });
   W.t3 = T3; return W; };
@@ -185,9 +188,9 @@ const actorsAt = (f, T) => { const S = shotAt(f), id = S.id, out = [], Cm = camA
     add(person(T, f, 'vA', 551, S_(-2.2, 0.3, 8.8), { sit: 1, R: night ? 'cheek' : wake ? 'point' : 'hang', L: wake ? 'up' : 'hang', expr: night ? 'snore' : wake ? 'shock' : 'smile', facing: night ? 0 : -0.5 }, { seat: true }));
     const look = f < 905 ? lerp(-0.8, 0.8, sm(f, 805, 897)) : -0.6; add(person(T, f, 'vB', 552, S_(-1.0, GY, 8.4), { R: f < 905 ? 'point' : night ? 'cross' : 'up', L: night ? 'cross' : 'hang', expr: night ? 'dazed' : f >= 1000 ? 'laugh' : 'grin', facing: look }));
     add(person(T, f, 'vC', 553, S_(-4.6, GY, 8.0), { R: f > 840 && f < 900 ? 'shield' : 'hang', expr: night ? 'neutral' : 'smile', facing: 0.3 })); }
-  if (id === 'hot') { add(person(T, f, 'vA', 561, S_(4.8, GY, 5.8), { R: 'temple', L: f > 1244 ? 'point' : 'hang', expr: f > 1244 && f < 1290 ? 'shock' : 'pained', facing: 0.5 }));
-    const sq = 1 - 0.24 * bell(f, 1285, 1300, 1350, 1362); add(person(T, f, 'vB', 562, S_(5.75, GY, 5.9), { R: f > 1285 ? 'shield' : 'hang', L: f > 1285 ? 'shield' : 'hip', expr: f > 1285 ? 'pained' : 'nervous', facing: -0.5 }, { sy: sq }));
-    add(person(T, f, 'vC', 563, S_(5.0, GY, 1.9), { R: 'hold', expr: 'nervous', facing: 0.6 })); }
+  if (id === 'hot') { add(person(T, f, 'vA', 561, S_(4.2, GY, 1.9), { R: 'temple', L: f > 1244 ? 'point' : 'hang', expr: f > 1244 && f < 1290 ? 'shock' : 'pained', facing: 0.5 }));
+    const sq = 1 - 0.24 * bell(f, 1285, 1300, 1350, 1362); add(person(T, f, 'vB', 562, S_(6.5, GY, 1.9), { R: f > 1285 ? 'shield' : 'hang', L: f > 1285 ? 'shield' : 'hip', expr: f > 1285 ? 'pained' : 'nervous', facing: -0.5 }, { sy: sq }));
+    add(person(T, f, 'vC', 563, S_(5.6, GY, 0.9), { R: 'hold', expr: 'nervous', facing: 0.6 })); }
   if (id === 'end') { const ch = f > 1890; add(person(T, f, 'vA', 571, S_(-1.62, GY, 2.5), { R: ch ? 'up' : 'wave', L: ch ? 'up' : 'hang', expr: ch ? 'laugh' : 'grin', facing: 0.5 }));
     add(person(T, f, 'vB', 572, S_(0.8, GY, 2.6), { R: ch ? 'up' : 'point', L: ch && f > 1940 ? 'up' : 'hang', expr: ch ? 'laugh' : 'smile', facing: -0.5 }));
     add(person(T, f, 'vC', 573, S_(-0.4, GY, 1.2), { R: f > 1940 ? 'point' : 'up', L: 'up', expr: f > 1940 ? 'shock' : 'laugh', facing: 0.2 })); }
