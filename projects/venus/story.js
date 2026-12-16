@@ -100,14 +100,14 @@ const SEQ = {
   sun: [KAf(778, AER.sun, 36), KS(810, S_(2.2, 1.2, 9.6), S_(-6, 3.4, 8.4), 44), KS(852, S_(1.2, 1.4, 12.0), S_(-2, 6, 2), 46), KS(876, S_(0.6, 1.2, 12.6), S_(-0.4, 14, -2), 52), KS(902, S_(0.8, 1.4, 12.6), S_(2, 9, 0), 50),
     KS(940, S_(0.8, 1.6, 12.6), S_(-2.1, 2.3, 8.8), 40), KS(990, S_(0.4, 1.5, 12.2), S_(-2.2, 2.2, 8.8), 38), KS(1020, S_(1.4, 1.5, 10.4), S_(-6, 2.8, 8.4), 44), KS(1046, S_(1.0, 2.4, 10.4), S_(-2, 30, 4), 50), KS(1082, S_(0.8, 70, 8), S_(0.6, 140, -8), 56)],
   cut: [KS(1068, [-398, 6, 20], [-401, 3.5, 2], 40), KS(1110, [-393, 5, 32], [-400, 0.5, 0], 44), KS(1160, [-390, 3, 40], [-400, 0, 0], 46)],
-  hot: [KS(1148, S_(5.4, 12, 12), S_(5.2, 0.8, 4.0), 48), KS(1195, S_(5.2, 2.0, 10.6), S_(5.1, 1.1, 4.2), 44), KS(1240, S_(5.6, 1.5, 5.7), S_(4.9, 0.95, 3.6), 36), KS(1278, S_(5.3, 1.7, 8.6), S_(5.3, 1.1, 4.0), 40), KS(1330, S_(5.3, 2.0, 10.4), S_(5.3, 1.3, 4.2), 44), KS(1372, S_(5.3, 9, 12), S_(5.2, 30, 0), 52)],
+  hot: [KS(1148, S_(5.4, 12, 12), S_(5.2, 0.8, 4.0), 48), KS(1195, S_(5.2, 2.0, 10.6), S_(5.1, 1.1, 4.2), 44), KS(1240, S_(5.6, 1.5, 5.7), S_(4.9, 0.95, 3.6), 36), KS(1278, S_(5.3, 1.8, 10.0), S_(5.3, 1.1, 4.0), 44), KS(1330, S_(5.3, 2.1, 11.8), S_(5.3, 1.3, 4.2), 46), KS(1372, S_(5.3, 9, 12), S_(5.2, 30, 0), 52)],
   clouds4: [KS(1358, [2, 12.5, 6], [-6, 11, -4], 46), KS(1400, [3, 8, 24], [0, 0.5, 0], 44), KS(1460, [10, 6, 30], [0, 1, 0], 44), KS(1531, AER.v4.pos, AER.v4.look, 50)],
 };
 SEQ.desk2 = () => { const V = (f) => orrP('ven', f); const K = [KAf(1540, alignI('v4', 50, 36), 36), KS(1560, DK(0.6, 1.5, 0.9), DK(0, 1.0, -1.1), 44)]; const P = V(1590), c = DK(0.6, 1.5, 0.9), d = norm(sub(c, P));
   K.push(KS(1578, add3(V(1578), mul(norm(sub(c, V(1578))), 0.9)), V(1578), 42)); K.push(KS(1596, add3(P, mul(d, 0.3)), P, 44)); return K; };
 SEQ.crash = [KS(1590, [0.5, 2.8, 28], [0, 0, 0], 44), KS(1625, [10, 6, 34], [2, 1, 0], 46), KS(1660, [8, 5, 40], [0, 0, 0], 46), KS(1700, [-6, 6, 40], [0, 0, 0], 46), KS(1760, [-14, 8, 36], [0, 1, 0], 46), KS(1828, [-10, 14, 30], [0, 2, 0], 46)];
 SEQ.brake = SEQ.crash;
-SEQ.end = [KS(1822, S_(-8, 96, 58), S_(0, 2, 0), 50), KS(1870, S_(-4, 20, 22), S_(-0.4, 1.4, 1.8), 48), KS(1915, S_(-1.6, 3.0, 9.6), S_(-0.4, 1.5, 1.8), 44), KS(1960, S_(-0.7, 2.1, 7.6), S_(-0.3, 1.5, 1.6), 42), KS(2024, S_(0.4, 3.8, 11.5), S_(-0.2, 2.2, 0.4), 46)];
+SEQ.end = [KS(1822, S_(-8, 96, 58), S_(0, 2, 0), 50), KS(1870, S_(-4, 20, 22), S_(-0.4, 1.4, 1.8), 48), KS(1915, S_(-1.2, 3.2, 11.2), S_(-0.4, 1.5, 1.8), 46), KS(1960, S_(-0.5, 2.3, 9.6), S_(-0.4, 1.5, 1.6), 48), KS(2024, S_(0.2, 3.8, 12.5), S_(-0.3, 2.0, 0.6), 48)];
 const herm = (K, f, get) => { const n = K.length; if (f <= K[0].f) return get(K[0]); if (f >= K[n - 1].f) return get(K[n - 1]); let i = 0; while (i < n - 2 && f > K[i + 1].f) i++;
   const A_ = K[i], B = K[i + 1], h = B.f - A_.f, u = (f - A_.f) / h, pa = get(A_), pb = get(B);
   const tan = (j) => { if (j === 0 || j === n - 1) return pa.map(() => 0); const P = get(K[j - 1]), N = get(K[j + 1]); return P.map((v, m) => 0.92 * (N[m] - v) / (K[j + 1].f - K[j - 1].f)); };
@@ -174,22 +174,22 @@ const walker = (T, f, who, seed, p0, p1, f0, f1, o = {}, extra = {}) => { const 
 const GY = 0.02;
 const actorsAt = (f, T) => { const S = shotAt(f), id = S.id, out = [], Cm = camAt(f), add = (a, far = 200) => { if (a && dist([a.x, a.y, a.z], Cm.pos) < far) out.push(a); };
   if (id === 'hook') { const sh = f < 40; add(person(T, f, 'vA', 501, S_(-3.8, GY, 7.0), { R: 'point', L: f > 46 ? 'wave' : 'hang', expr: sh ? 'shock' : 'grin', facing: -0.7 }));
-    add(walker(T, f, 'vB', 502, S_(1.4, GY, 4.4), S_(-0.8, GY, 6.0), 6, 56, { R: f > 58 ? 'point' : 'hang', L: f > 64 ? 'up' : 'hang', expr: f < 58 ? 'nervous' : 'laugh', facing: -0.6 })); }
+    add(walker(T, f, 'vB', 502, S_(-1.4, GY, 5.2), S_(-2.39, GY, 6.48), 6, 56, { R: f > 58 ? 'point' : 'hang', L: f > 64 ? 'up' : 'hang', expr: f < 58 ? 'nervous' : 'laugh', facing: -0.6 })); }
   if (id === 'roof') { const aside = sm(f, 132, 150); add(person(T, f, 'vKid', 511, [lerp(RX - 0.36, RX - 0.15, aside), GY, lerp(0.8, -0.65, aside)], { R: f > 146 ? 'point' : 'hold', L: f > 150 ? 'up' : 'hang', expr: f > 140 ? 'laugh' : 'smile', facing: f > 146 ? -0.5 : -0.8, step: aside > 0.02 && aside < 0.98 ? stepAt(f, 0.1, 0) : 0 }, { s: 0.78 }));
-    add(person(T, f, 'vDad', 512, R_(1.1, GY, -0.9), { R: f > 118 ? 'point' : 'hip', expr: 'smile', facing: -0.5 })); }
+    add(person(T, f, 'vDad', 512, R_(-0.89, GY, -0.63), { R: f > 118 ? 'point' : 'hip', expr: 'smile', facing: -0.5 })); }
   if (id === 'size') add(person(T, f, 'vB', 521, [9 + Math.sin(f / 30) * 0.4, -5 + Math.sin(f / 22) * 0.5, 44], { R: 'wave', L: 'up', expr: 'grin', facing: -0.3 }, { s: 1.0, face: 'cam', roll: 0.18 + Math.sin(f / 40) * 0.08, blob: false }), 400);
-  if (id === 'desk1') { add(person(T, f, 'vA', 531, DK(0.35, 0.0, -0.15), { R: f > 668 ? 'point' : 'hang', L: f > 728 ? 'up' : 'hip', expr: f > 728 ? 'shock' : 'smile', facing: -0.6 }, { s: 0.2 }), 20);
-    add(person(T, f, 'vB', 532, DK(0.0, 0.0, 0.05), { R: f > 728 ? 'shrug' : 'hang', L: f > 728 ? 'shrug' : 'point', expr: f > 728 ? 'nervous' : 'grin', facing: 0.6 }, { s: 0.2 }), 20); }
+  if (id === 'desk1') { add(person(T, f, 'vA', 531, DK(0.56, 0.0, -0.03), { R: f > 668 ? 'point' : 'hang', L: f > 728 ? 'up' : 'hip', expr: f > 728 ? 'shock' : 'smile', facing: -0.6 }, { s: 0.2 }), 20);
+    add(person(T, f, 'vB', 532, DK(0.63, 0.0, -0.29), { R: f > 728 ? 'shrug' : 'hang', L: f > 728 ? 'shrug' : 'point', expr: f > 728 ? 'nervous' : 'grin', facing: 0.6 }, { s: 0.2 }), 20); }
   if (id === 'desk2') add(person(T, f, 'vA', 541, DK(0.3, 0.0, -0.1), { R: 'scratch', expr: 'nervous', facing: -0.5 }, { s: 0.2 }), 20);
   if (id === 'sun') { const night = f > 905 && f < 1000, wake = f >= 1000;
     add(person(T, f, 'vA', 551, S_(-2.2, 0.3, 8.8), { sit: 1, R: night ? 'cheek' : wake ? 'point' : 'hang', L: wake ? 'up' : 'hang', expr: night ? 'snore' : wake ? 'shock' : 'smile', facing: night ? 0 : -0.5 }, { seat: true }));
     const look = f < 905 ? lerp(-0.8, 0.8, sm(f, 805, 897)) : -0.6; add(person(T, f, 'vB', 552, S_(-1.0, GY, 8.4), { R: f < 905 ? 'point' : night ? 'cross' : 'up', L: night ? 'cross' : 'hang', expr: night ? 'dazed' : f >= 1000 ? 'laugh' : 'grin', facing: look }));
     add(person(T, f, 'vC', 553, S_(-4.6, GY, 8.0), { R: f > 840 && f < 900 ? 'shield' : 'hang', expr: night ? 'neutral' : 'smile', facing: 0.3 })); }
-  if (id === 'hot') { add(person(T, f, 'vA', 561, S_(4.4, GY, 5.8), { R: 'temple', L: f > 1244 ? 'point' : 'hang', expr: f > 1244 && f < 1290 ? 'shock' : 'pained', facing: 0.5 }));
-    const sq = 1 - 0.24 * bell(f, 1285, 1300, 1350, 1362); add(person(T, f, 'vB', 562, S_(6.0, GY, 5.9), { R: f > 1285 ? 'shield' : 'hang', L: f > 1285 ? 'shield' : 'hip', expr: f > 1285 ? 'pained' : 'nervous', facing: -0.5 }, { sy: sq }));
+  if (id === 'hot') { add(person(T, f, 'vA', 561, S_(4.8, GY, 5.8), { R: 'temple', L: f > 1244 ? 'point' : 'hang', expr: f > 1244 && f < 1290 ? 'shock' : 'pained', facing: 0.5 }));
+    const sq = 1 - 0.24 * bell(f, 1285, 1300, 1350, 1362); add(person(T, f, 'vB', 562, S_(5.75, GY, 5.9), { R: f > 1285 ? 'shield' : 'hang', L: f > 1285 ? 'shield' : 'hip', expr: f > 1285 ? 'pained' : 'nervous', facing: -0.5 }, { sy: sq }));
     add(person(T, f, 'vC', 563, S_(5.0, GY, 1.9), { R: 'hold', expr: 'nervous', facing: 0.6 })); }
-  if (id === 'end') { const ch = f > 1890; add(person(T, f, 'vA', 571, S_(-1.75, GY, 2.3), { R: ch ? 'up' : 'wave', L: ch ? 'up' : 'hang', expr: ch ? 'laugh' : 'grin', facing: 0.5 }));
-    add(person(T, f, 'vB', 572, S_(0.95, GY, 2.5), { R: ch ? 'up' : 'point', L: ch && f > 1940 ? 'up' : 'hang', expr: ch ? 'laugh' : 'smile', facing: -0.5 }));
+  if (id === 'end') { const ch = f > 1890; add(person(T, f, 'vA', 571, S_(-1.62, GY, 2.5), { R: ch ? 'up' : 'wave', L: ch ? 'up' : 'hang', expr: ch ? 'laugh' : 'grin', facing: 0.5 }));
+    add(person(T, f, 'vB', 572, S_(0.8, GY, 2.6), { R: ch ? 'up' : 'point', L: ch && f > 1940 ? 'up' : 'hang', expr: ch ? 'laugh' : 'smile', facing: -0.5 }));
     add(person(T, f, 'vC', 573, S_(-0.4, GY, 1.2), { R: f > 1940 ? 'point' : 'up', L: 'up', expr: f > 1940 ? 'shock' : 'laugh', facing: 0.2 })); }
   return out; };
 
@@ -228,7 +228,7 @@ const fxAt = (f, T) => {
   if (id === 'cut') label('ac', 'THICK CLOUDS', 1082, 1150, 0, -0.72, 0.44, '#e8c048', '#241726', 'HIDE THE SKY');
   if (id === 'hot') { thermo('th', sm(f, 1160, 1215), f > 1200 ? '465°C' : '', 1158, 1240, 0.5, 0.55); stamp('ml', 'MELTS LEAD!', 1244, 1278, 0, -0.62, '#e2363b');
     gauge('pr', sm(f, 1282, 1320), 'AIR PRESSURE', f > 1305 ? '90× EARTH' : '', 1280, 1362, 0.5, '#e2363b');
-    if (f > 1170 && f < 1300) push(FX('sw' + (Math.floor(f / 6) % 2), (p) => T.fxSweat(p), S_(4.65, 1.85 - ((f % 18) / 18) * 0.25, 5.9), 0.5, { face: 'cam' }));
+    if (f > 1170 && f < 1300) push(FX('sw' + (Math.floor(f / 6) % 2), (p) => T.fxSweat(p), S_(5.05, 1.85 - ((f % 18) / 18) * 0.25, 5.9), 0.5, { face: 'cam' }));
     if (f > 1240 && f < 1300) push(FX('st' + q(((f - 1240) % 30) / 30, 1), (p) => T.fxSteam(p, ((f - 1240) % 30) / 30), S_(4.9, 1.2, 3.7), 0.9, { face: 'cam', alpha: 0.8 })); }
   if (id === 'clouds4') { plain('sa', 'STRANGEST OF ALL', 1370, 1400, 0.74, 0.42, '#ffd84a', '', { size: 110 }); label('pt', 'PLANET: 243 DAYS', 1404, 1452, 0, -0.66, 0.44, '#e86a2a', '#ffffff', 'TO TURN ONCE'); label('cl', 'CLOUDS: 4 DAYS', 1456, 1528, 0, -0.66, 0.44, '#1f6ab8', '#ffffff', 'TO RACE AROUND'); }
   if (id === 'desk2') plain('wh', 'WHY BACKWARDS?', 1540, 1594, 0.74, 0.46, '#ffd84a', '', { size: 120 });
