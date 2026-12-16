@@ -28,3 +28,11 @@ venus, planet venus, venus facts, day longer than year, venus rotation, retrogra
 
 ## Phase 6 — thumbnail (old style)
 See `thumbnail_9x16.jpg` (added once the frames are rendered): Venus plain at sunrise in the background, a shocked astronaut pointing, top text "A DAY LONGER / THAN A YEAR?!", red stamp "SUN RISES IN THE WEST", bottom "VENUS".
+
+## Thumbnail (delivered)
+`previews/venus_thumbnail_9x16.jpg` — background: frame 70 re-rendered with actors hidden
+(copy of web/ with `drawActors([...(window.NOACT?[]:actorsAt(f, T)), ...` and `PRE="window.NOACT=1" UI=none`),
+character `node ../tcx.mjs '{"vastro2": ["vA", {"L":"point","R":"up","expr":"shock","facing":-0.4,"seed":5}]}'`,
+spec `{"top":[["A DAY LONGER",150,150,[255,255,255]],["THAN A YEAR?!",300,150,[255,214,0]]],
+"bot":[["VENUS",1640,120,[255,255,255]],["2ND PLANET",1780,70,[255,214,0]]],"botLeft":1,
+"stamp":"SUN RISES IN THE WEST","stampY":500,"stampCol":[220,40,40],"sat":1.2,"chX":560,"chH":880}`

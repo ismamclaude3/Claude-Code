@@ -2,6 +2,8 @@
 import sys, json
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 W, H = 1080, 1920; A = '/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'; INK = (24, 20, 40)
+import os
+if not os.path.exists(A): A = next((q for q in [os.path.expanduser('~/.fonts/Anton-Regular.ttf'), '/usr/share/fonts/truetype/anton/Anton-Regular.ttf'] if os.path.exists(q)), A)
 bgp, chp, out, spec = sys.argv[1], sys.argv[2], sys.argv[3], json.loads(sys.argv[4])
 bg = Image.open(bgp).convert('RGB'); z = spec.get('zoom', 1.0); bw, bh = int(W * z), int(H * z); bg = bg.resize((bw, bh), Image.LANCZOS)
 ox, oy = spec.get('off', [0.5, 0.5]); L0, T0 = int((bw - W) * ox), int((bh - H) * oy); bg = bg.crop((L0, T0, L0 + W, T0 + H))
@@ -19,11 +21,11 @@ d = ImageDraw.Draw(im)
 def text(t, y, size, fill, right=None, maxw=1000):
     f = ImageFont.truetype(A, size); w = d.textlength(t, font=f)
     while w > maxw: size -= 6; f = ImageFont.truetype(A, size); w = d.textlength(t, font=f)
-    xx = (W - w) / 2 if right is None else right - w; d.text((xx, y), t, font=f, fill=fill, stroke_width=14, stroke_fill=INK)
+    xx = (W - w) / 2 if right is None else (35 if spec.get('botLeft') else right - w); d.text((xx, y), t, font=f, fill=fill, stroke_width=14, stroke_fill=INK)
 for t in spec['top']: text(t[0], t[1], t[2], tuple(t[3]))
 for t in spec.get('bot', []): text(t[0], t[1], t[2], tuple(t[3]), right=1045, maxw=t[4] if len(t) > 4 else 620)
 if spec.get('stamp'):
     st_txt, sy = spec['stamp'], spec.get('stampY', 560); f = ImageFont.truetype(A, 78); tw = int(ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(st_txt, font=f)) + 80
     st = Image.new('RGBA', (tw + 20, 170), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sd.rounded_rectangle((10, 10, tw + 10, 160), 24, fill=tuple(spec.get('stampCol', [226, 54, 59])), outline=INK, width=11); sd.text(((tw + 20) / 2, 85), st_txt, font=f, fill=(255, 255, 255), anchor='mm')
-    st = st.rotate(7, expand=True, resample=Image.BICUBIC); im.alpha_composite(st, (W - st.width - 20, sy))
+    st = st.rotate(7, expand=True, resample=Image.BICUBIC); im.alpha_composite(st, (spec.get('stampX', W - st.width - 20), sy))
 im.convert('RGB').save(out, quality=93); print('ok', out)
